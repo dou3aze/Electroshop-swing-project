@@ -4,15 +4,30 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
 import shop.util.Palette;
+import java.util.HashMap;
+import java.util.Map;
 
 public class ProductCardPanel extends JPanel {
 
     private java.util.List<CardEntry> cards = new java.util.ArrayList<>();
+     private Map<String, ImageIcon> productImages = new HashMap<>();
 
     public ProductCardPanel() {
+        loadProductImages();
         setupLayout();
         setupStyling();
         addSampleProducts();
+    }
+    private void loadProductImages() {
+        try {
+            // Load images
+            productImages.put("MBP-16-2024", new ImageIcon("images/mcbook.jpg"));
+            productImages.put("IP15P-256GB", new ImageIcon("images/iphone.jpg"));
+            productImages.put("XM5-2024", new ImageIcon("images/headpones.jpg"));
+            
+        } catch (Exception e) {
+            System.err.println("Error loading images: " + e.getMessage());
+        }
     }
 
     private void setupLayout() {
@@ -64,7 +79,12 @@ public class ProductCardPanel extends JPanel {
         JLabel imageLabel = new JLabel();
         imageLabel.setHorizontalAlignment(SwingConstants.CENTER);
         imageLabel.setPreferredSize(new Dimension(0, 200));
-        imageLabel.setIcon(createPlaceholderIcon(320, 200));
+        ImageIcon productImage = productImages.get(model);
+        if (productImage != null) {
+            imageLabel.setIcon(productImage);
+        } else {
+            imageLabel.setIcon(createPlaceholderIcon(180, 140));
+        }
         card.add(imageLabel, BorderLayout.NORTH);
 
         // Center info
